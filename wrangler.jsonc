@@ -1,0 +1,54 @@
+{
+  // ==========================================================================
+  // WooCommerce MCP Server - Wrangler Configuration
+  // ==========================================================================
+  //
+  // MULTI-TENANT ARCHITECTURE:
+  // This server supports multiple tenants. Credentials are passed via request
+  // headers, NOT stored as wrangler secrets. This allows a single deployment
+  // to serve multiple WooCommerce stores.
+  //
+  // Required Headers:
+  // - X-WooCommerce-Site-URL: The WooCommerce store URL (e.g., https://mystore.com)
+  // - X-WooCommerce-Consumer-Key: WooCommerce REST API Consumer Key
+  // - X-WooCommerce-Consumer-Secret: WooCommerce REST API Consumer Secret
+  // ==========================================================================
+
+  "name": "primrose-mcp-woocommerce",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ==========================================================================
+  // Environment Variables (server-wide configuration, not per-tenant)
+  // ==========================================================================
+  "vars": {
+    "CHARACTER_LIMIT": "50000",
+    "DEFAULT_PAGE_SIZE": "20",
+    "MAX_PAGE_SIZE": "100"
+  },
+
+  // ==========================================================================
+  // Multi-Tenant Authentication (via Request Headers)
+  // ==========================================================================
+  //
+  // Tenant credentials are passed via HTTP headers on each request:
+  //
+  // Required:
+  //   X-WooCommerce-Site-URL: Your WooCommerce store URL
+  //   X-WooCommerce-Consumer-Key: REST API Consumer Key
+  //   X-WooCommerce-Consumer-Secret: REST API Consumer Secret
+  //
+
+  // ==========================================================================
+  // Development
+  // ==========================================================================
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
